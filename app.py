@@ -271,15 +271,18 @@ with tab2:
                      'Cobertura': cob, 'Estado': st_l, '_cls': st_c})
 
     df_table = pd.DataFrame(rows)
+    df_display = df_table.drop(columns=['_cls']).copy()
+    cls_values = df_table['_cls'].tolist()
 
     def color_row(row):
-        if row['_cls'] == 'alert': bg = 'background-color: #fde8e8'
-        elif row['_cls'] == 'warn': bg = 'background-color: #fff8e1'
+        cls = cls_values[row.name]
+        if cls == 'alert': bg = 'background-color: #fde8e8'
+        elif cls == 'warn': bg = 'background-color: #fff8e1'
         else: bg = ''
         return [bg] * len(row)
 
     st.dataframe(
-        df_table.drop(columns=['_cls']).style.apply(color_row, axis=1),
+        df_display.style.apply(color_row, axis=1),
         use_container_width=True, height=300
     )
 
